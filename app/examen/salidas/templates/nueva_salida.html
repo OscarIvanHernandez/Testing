@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva salida</title>
+</head>
+<body>
+    <h1>Nueva salida</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button id="boton_agregar_salida" class="btn btn-success" type="submit">Agregar</button>
+        <a class="btn btn-warning" href="{% url 'lista_salidas' %}">Cancelar</a>
+    </form>
+
+</body>
+</html>

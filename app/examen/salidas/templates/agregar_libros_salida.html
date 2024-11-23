@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Detalles salida</title>
+    </head>
+<body>
+    <h2 id="titulo_detalle_salida">Agregar libros a la salida {{ salida.folioSalida }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button name="agregar_libro_salida" type="submit">Agregar Libro</button>
+    </form>
+
+    <h3>Libros agregados</h3>
+    <ul>
+        {% for detalle in detalles %}
+            <li>{{ detalle.idLibro.nombre }} - Cantidad: {{ detalle.cantidad }}
+                <a class="btn btn-outline-danger btn-sm" href="{% url 'eliminar_detalle_salida' detalle.id salida.id%}">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No hay libros añadidos aún.</li>
+        {% endfor %}
+    </ul>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
+            {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <a class="btn btn-primary" href="{% url 'lista_salidas' %}">Volver</a>
+</body>
+</html>

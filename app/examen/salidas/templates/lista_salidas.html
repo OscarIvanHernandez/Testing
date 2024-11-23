@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Salidas</title>
+</head>
+<body>
+    <h1 id="titulo_salidas">Lista salidas</h1>
+    <a id="nueva_salida" class="btn btn-primary" href="{% url 'nueva_salida' %}">Nueva salida</a>
+
+    <table class="table" id="tbResultados">
+        <thead>
+            <tr>
+                <th>Folio</th>
+                <th>Centro de origen</th>
+                <th>Centro de destino</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody >
+            {% for salida in salidas %}
+            <tr>    
+                <td>{{salida.folioSalida}}</td>
+                <td>{{salida.claveCtOrigen}}</td>
+                <td>{{salida.claveCtDestino}}</td>
+                <td>{{salida.fechaSalida}}</td>
+                <td> 
+                    <a class="btn btn-outline-primary btn-sm" href="{% url 'agregar_libros' salida.id %}">Detalle</a>
+                    <a class="btn btn-outline-primary btn-sm" href="{% url 'editar_salida' salida.id %}">Editar</a>
+                    <a class="btn btn-outline-danger btn-sm" href="{% url 'eliminar_salida' salida.id %}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    
+</body>
+</html>
