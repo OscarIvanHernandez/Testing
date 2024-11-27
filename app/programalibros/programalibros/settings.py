@@ -39,7 +39,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'examen.urls'
+ROOT_URLCONF = 'programalibros.urls'
 
 TEMPLATES = [
     {
@@ -57,7 +57,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'examen.wsgi.application'
+WSGI_APPLICATION = 'programalibros.wsgi.application'
 
 
 # Database
