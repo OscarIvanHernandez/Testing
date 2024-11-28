@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %} Editar programa {% endblock %}
+
+{% block contenido %} 
+
+<div class="card">
+    <div name="titulo" class="card-header">Editar información del programa</div>
+    <div class="card-body">
+        <h4 class="card-title">Datos del programa</h4>
+        {% include 'programas/form.html' %}
+
+    </div>
+    <div class="card-footer text-muted">
+
+    </div>
+</div>
+
+
+{% endblock %}
