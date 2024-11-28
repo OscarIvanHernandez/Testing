@@ -20,6 +20,8 @@
                     <li><a href="{% url 'lista_usuarios' %}">Usuarios</a></li>
                     <li><a href="{% url 'crear_usuarios' %}">Agregar Usuario</a></li>
                 {% endif %}
+                <li><a href="{% url 'lista_salidas' %}">Lista Salidas</a></li>
+                <li><a href="{% url 'crear' %}">Crear Programas</a></li>
 
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}

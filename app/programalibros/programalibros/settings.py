@@ -18,7 +18,7 @@ ALLOWED_HOSTS = []
 
 
 # Application definition
-# El orden de las apps importa
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
