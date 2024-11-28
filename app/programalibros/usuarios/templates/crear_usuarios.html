@@ -1,0 +1,31 @@
+<!-- templates/usuarios/crear_cuenta.html -->
+{% extends 'base_usuarios.html' %}
+
+{% block title %} Crear cuenta de usuario {% endblock %}
+
+{% block content %}
+
+    <h1>
+        {% if editar %}
+            Actualizar
+        {% else %}
+            Agregar
+        {% endif %}
+        un nuevo Usuario
+    </h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" id="btnAgregar">
+            {% if editar %}
+                Actualizar
+            {% else %}
+                Agregar
+            {% endif %}
+        </button>
+
+    </form>
+
+{% endblock %}
