@@ -1,0 +1,19 @@
+<form enctype="multipart/form-data" method="post">
+    {% csrf_token %}
+    {% for campo in formulario %}
+    <div class="mb-3">
+        <label for="" class="form-label">{{campo.label}}</label>
+        {{campo}}
+    </div>
+    <div class="col-12 help-text">{{campo.errors}}</div>
+    
+    {% endfor %}
+    <input
+        name=""
+        id="btnAgregar"
+        class="btn btn-info"
+        type="submit"
+        value="Guardar"
+    />
+    
+</form>
