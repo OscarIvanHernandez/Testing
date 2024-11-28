@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Usuarios{% endblock %}
+
+{% block content %}
+
+    <h1>Lista Usuario</h1>
+
+    <form method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Nombre de usuario</th>
+                    <th>Email</th>
+                    <th>Clave CT</th>
+                    <th>Estatus Usuario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbResultados">
+                {% for usuario in usuarios  %}
+
+                    <tr>
+                        <td>{{usuario.id}}</td>
+                        <td>{{usuario.username}}</td>
+                        <td>{{usuario.nombreUsuario}}</td>
+                        <td>{{usuario.email}}</td>
+                        <td>{{usuario.claveCt}}</td>
+                        <td>{{usuario.estatusUsuario}}</td>
+                        <td><a href="{% url 'editar_usuarios' usuario.id %}">Editar</a>
+                            <a href="{% url 'eliminar_usuario' usuario.id %}" 
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este usuario?');">
+                             Eliminar
+                         </a>
+                         <a href="{% url 'restablecer_password' usuario.id %}">Restablecer Contraseña</a>
+                        </td>
+
+                {% endfor %}
+                    
+            </tbody>
+        </table>
+    </form>
+
+{% endblock %}

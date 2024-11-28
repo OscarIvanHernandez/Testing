@@ -1,0 +1,39 @@
+{% load usuario_extras %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} SEDUZAC {% endblock %}</title>
+    <!-- Aquí puedes agregar enlaces a CSS globales -->
+</head>
+<body>
+    <h1 class="msj">
+        Sesión de {{ request.user.username }}
+    </h1>
+    <!-- Barra de navegación -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'principal' %}">Principal</a></li>
+                {% if request.user|has_group:"Administración de Usuarios" %}
+                    <li><a href="{% url 'lista_usuarios' %}">Usuarios</a></li>
+                    <li><a href="{% url 'crear_usuarios' %}">Agregar Usuario</a></li>
+                {% endif %}
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">logout</button>
+                </form>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Aquí puedes agregar scripts de JavaScript globales -->
+</body>
+</html>
