@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     'salidas',
     'programas',
     'inventario',
+    'libros',
 ]
 
 MIDDLEWARE = [
