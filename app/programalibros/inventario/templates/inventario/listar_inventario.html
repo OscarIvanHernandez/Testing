@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario</title>
+</head>
+<body>
+    <h1>Libros en inventario</h1>
+    <form method="post">
+        {% csrf_token %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Estatus</th>
+                    <th>Clave Libro</th>
+                    <th>Grado</th>
+                    <th>Titulo del Libro</th>
+                    <th>Programa</th>
+                    <th>Existencias</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for libro in libros %}
+                <tr>
+                    <td>{{ libro.libro.id }}</td>
+                    <td>{{ libro.libro.estatusLibro }}</td>
+                    <td>{{ libro.libro.claveLibro }}</td>
+                    <td>{{ libro.libro.gradoLibro }}</td>
+                    <td>{{ libro.libro.tituloLibro }}</td>
+                    <td>{{ libro.libro.nivelEducativo }}</td>
+                    <td>{{ libro.cantidad }}</td>
+                    <td>
+                        <a href="#">Detalles</a>
+                        <a href="{% url 'editar_libro_inventario' libro.id %}">Editar</a>
+                        <a href="{% url 'eliminar_libro_inventario' libro.id %}">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</body>
+</html>

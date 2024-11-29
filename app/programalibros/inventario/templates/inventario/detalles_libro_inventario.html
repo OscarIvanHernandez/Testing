@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Libro</title>
+</head>
+<body>
+    <h1>Detalle del Libro: {{ libro.tituloLibro }}</h1>
+
+    <!-- Sección de Totales -->
+    <section>
+        <h2>Totales</h2>
+        <p><strong>Total Entradas:</strong> {{ total_entradas }}</p>
+        <p><strong>Total Salidas:</strong> {{ total_salidas }}</p>
+        <p><strong>Existencias Actuales:</strong> {{ inventario }}</p>
+    </section>
+
+    <!-- Sección de Entradas -->
+    <section>
+        <h2>Entradas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entrada in entradas %}
+                <tr>
+                    <td>{{ entrada.createdDetalleEntrada }}</td>
+                    <td>{{ entrada.cantidad }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Sección de Salidas -->
+    <section>
+        <h2>Salidas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for salida in salidas %}
+                <tr>
+                    <td>{{ salida.createdDetalleSalida }}</td>
+                    <td>{{ salida.cantidad }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>
