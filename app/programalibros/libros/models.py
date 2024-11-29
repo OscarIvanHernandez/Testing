@@ -7,6 +7,7 @@ class Libros(models.Model):
     # Definición de choices para el campo dirigido
     ALUMNO = 'alumno'
     MAESTRO = 'maestro'
+
     DIRIGIDO_CHOICES = [
         (ALUMNO, 'Alumno'),
         (MAESTRO, 'Maestro'),
@@ -53,11 +54,12 @@ class Libros(models.Model):
     ]
 
     # Atributos de la clase Libros
-    claveLibro = models.TextField()
-    tituloLibro = models.CharField(max_length=200)
-    programalibro = models.ForeignKey('programalibros.ProgramaLibros', on_delete=models.CASCADE)
+    claveLibro = models.CharField(max_length=100)
+    tituloLibro = models.TextField(max_length=200)
+    # foreign key para la relación con el modelo Programas
+    programalibro = models.ForeignKey('programas.Programa', on_delete=models.CASCADE)
     nivelLibro = models.CharField(
-        max_length=15,
+        max_length=16,
         choices=NIVEL_CHOICES,
         default=NO_ASIGNADO,
     )
@@ -65,12 +67,10 @@ class Libros(models.Model):
         max_length=10,
         choices=GRADO_CHOICES
     )
-    unidadesCajaLibro = models.SmallIntegerField(max_length=6)
+    unidadesCajaLibro = models.SmallIntegerField()
     dirigido = models.CharField(
         max_length=7,
         choices=DIRIGIDO_CHOICES
     )
     createdLibro = models.DateTimeField(auto_now_add=True)
     updatedLibro = models.DateTimeField(auto_now=True)
-
-    
