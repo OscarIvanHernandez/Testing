@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Libro al Inventario</title>
+</head>
+<body>
+    <h1>Agregar Libro al Inventario</h1>
+
+    <!-- Formulario para agregar libro al inventario -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        
+        <p>
+            {{ form.libro.label_tag }}<br>
+            {{ form.libro }}
+            {% for error in form.libro.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        
+        <p>
+            {{ form.fechaIngreso.label_tag }}<br>
+            {{ form.fechaIngreso }}
+            {% for error in form.fechaIngreso.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        
+        <p>
+            {{ form.cantidad.label_tag }}<br>
+            {{ form.cantidad }}
+            {% for error in form.cantidad.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+    
+        <p>
+            {{ form.claveCt.label_tag }}<br>
+            {{ form.claveCt }}
+            {% for error in form.claveCt.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+    
+        <button type="submit">Guardar</button>
+    </form>
+    
+
+    <!-- Enlace para regresar o ir a otra página, si es necesario -->
+    <a href="">Volver</a>
+</body>
+</html>

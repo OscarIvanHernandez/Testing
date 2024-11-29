@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar libro en inventario</title>
+</head>
+<body>
+    <h1>Editar libro en Inventario</h1>
+
+    <!-- Formulario para editar la informacion de un libro al inventario -->
+    <form method="POST" action="">
+        <!-- Token CSRF para protección de seguridad -->
+        {% csrf_token %}
+
+        <!-- Renderizado de los campos del formulario -->
+        {{ form.as_p }}
+
+        <!-- Botón de envío -->
+        <button type="submit">Guardar</button>
+    </form>
+
+    <!-- Enlace para regresar o ir a otra página, si es necesario -->
+    <a href="">Volver</a>
+</body>
+</html>
