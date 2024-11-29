@@ -61,7 +61,7 @@ class Libros(models.Model):
     nivelLibro = models.CharField(
         max_length=16,
         choices=NIVEL_CHOICES,
-        default=NO_ASIGNADO,
+        #default=NO_ASIGNADO,
     )
     gradoLibro = models.CharField(
         max_length=10,

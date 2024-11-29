@@ -6,6 +6,6 @@ urlpatterns = [
     path('salidas/', include('salidas.urls')),
     path('programas/', include('programas.urls')),
     path('usuarios/', include('usuarios.urls')),
-    path('inventario/', include('inventario.urls')),
+    #path('inventario/', include('inventario.urls')),
     path('libros/', include('libros.urls')),
 ]
