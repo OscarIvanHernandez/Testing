@@ -4,6 +4,50 @@
     <title>Registrar Libro</title>
 </head>
 <body>
-    <h1>Registrar Libro</h1>
+    
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col p-5">
+                
+                <h1>Registrar Libro</h1>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="col-8">
+                        {{form.claveLibro.label_tag}}
+                        {{form.claveLibro}}
+                    </div>
+                    <div class="col-8">
+                        {{form.tituloLibro.label_tag}}
+                        {{form.tituloLibro}}
+                    </div>
+                    <div class="col-8">
+                        {{form.programalibro.label_tag}}
+                        {{form.programalibro}}
+                    </div>
+                    <div class="col-8">
+                        {{form.nivelLibro.label_tag}}
+                        {{form.nivelLibro}}
+                    </div>
+                    <div class="col-8">
+                        {{form.gradoLibro.label_tag}}
+                        {{form.gradoLibro}}
+                    </div>
+                    <div class="col-8">
+                        {{form.unidadesCajaLibro.label_tag}}
+                        {{form.unidadesCajaLibro}}
+                    </div>
+                    <div class="col-8">
+                        {{form.dirigido.label_tag}}
+                        {{form.dirigido}}
+                    </div>
+                    
+                    <button class="btn btn-success " type="submit">Agregar</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
 </body>
 </html>

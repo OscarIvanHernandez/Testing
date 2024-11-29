@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libros</title>
+</head>
+<body>
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Clave</th>
+                <th>Titulo</th>
+                <th>Progrma</th>
+                <th>Nivel</th>
+                <th>Grado</th>
+                <th>Unidades</th>
+                <th>Dirigido</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            
+            {% for libro in libros %}
+
+            <tr>
+                <td>{{libro.id}}</td>
+                <td>{{libro.claveLibro}}</td>
+                <td>{{libro.tituloLibro}}</td>
+                <td>{{libro.programalibro}}</td>
+                <td>{{libro.nivelLibro}}</td>
+                <td>{{libro.gradoLibro}}</td>
+                <td>{{libro.unidadesCajaLibro}}</td>
+                <td>{{libro.dirigido}}</td>
+            </tr>
+                
+            {% endfor %}
+                
+        </tbody>
+    </table>
+
+</body>
+</html>
