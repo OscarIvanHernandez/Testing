@@ -26,8 +26,16 @@
              <nav class="navbar navbar-expand navbar-light bg-light">
                 <div class="nav navbar-nav">
                     <a class="nav-item nav-link active" href="{% url 'inicio'%}" aria-current="page">Inicio</a>
-                    <a class="nav-item nav-link active" href="{% url 'programas'%}" aria-current="page">Programas</a>
+                    
                 </div>
+                <div class="nav navbar-nav">
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Cerrar Sesión</button>
+                    </form>
+
+                </div>
+                
              </nav>
              
         </header>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titulo %} Nueva entrada {% endblock %}
+
+{% block contenido %} 
+<body>
+    <h1>Nueva Entrada</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button id="boton_siguiente" type="submit">Siguiente</button>
+        <a class="btn btn-warning" href="{% url 'lista_entradas' %}">Regresar</a>
+
+    </form>
+</body>
+{% endblock %}

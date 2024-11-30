@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     'programas',
     'inventario',
     'libros',
+    'entradas',
 ]
 
 MIDDLEWARE = [
@@ -83,7 +84,7 @@ DATABASES = {
 # https://docs.djangoproject.com/en/3.2/ref/settings/#auth-password-validators
 
 AUTH_USER_MODEL = 'usuarios.Usuario'
-LOGOUT_REDIRECT_URL = '/usuarios/login'
+LOGOUT_REDIRECT_URL = '/'
 
 AUTH_PASSWORD_VALIDATORS = [
     {

@@ -5,13 +5,44 @@
 {% block contenido %} 
 
 <div class="row align-items-md-stretch">
-    <div class="col-md-6">
-        <div
-            class="h-200 p-5 text-black bg-primary border rounded-3"
-        >
-            <h2>Sección de programas</h2>
-      
+    <div class="container d-flex justify-content-center align-items-center col-md-6" style="min-height: 50vh; margin-top: 50px;">
+        <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
+            <!-- Enlace con botón cuadrado y pequeño -->
+            <a href="{% url 'programas' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
+                Programas
+            </a>
+        </div>    
+        <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
+            <!-- Enlace con botón cuadrado y pequeño -->
+            <a href="{% url 'listar_libros' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
+                Libros
+            </a>
         </div>
+        <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
+            <!-- Enlace con botón cuadrado y pequeño -->
+            <a href="{% url 'lista_entradas' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
+                Entradas
+            </a>
+        </div>
+        <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
+            <!-- Enlace con botón cuadrado y pequeño -->
+            <a href="{% url 'lista_salidas' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
+                Salidas
+            </a>
+        </div>
+        <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
+            <!-- Enlace con botón cuadrado y pequeño -->
+            <a href="{% url 'listar_inventario' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
+                Inventarios
+            </a>
+        </div>      
+        <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
+            <!-- Enlace con botón cuadrado y pequeño -->
+            <a href="{% url 'funcionusuario' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
+                Usuarios
+            </a>
+        </div> 
+
     </div>
 </div>
 

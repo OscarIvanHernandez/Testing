@@ -1,5 +1,7 @@
 from django.db import models
 
+from libros.models import Libros
+
 
 class Salidas(models.Model):
     class EstatusSalida(models.TextChoices):
@@ -28,13 +30,6 @@ class Salidas(models.Model):
 
     def __str__(self):
         return f"{self.folioSalida} - {self.estatusSalida}"
-
-
-class Libros(models.Model):
-    nombre = models.CharField(max_length=20)
-
-    def __str__(self):
-        return self.nombre
 
 
 class DetallesSalida(models.Model):

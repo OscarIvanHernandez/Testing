@@ -1,5 +1,7 @@
 from django.db import models
 
+from programas.models import Programa
+
 # Create your models here.
 
 # Modelo para los libros
@@ -57,7 +59,7 @@ class Libros(models.Model):
     claveLibro = models.CharField(max_length=100)
     tituloLibro = models.TextField(max_length=200)
     # foreign key para la relación con el modelo Programas
-    programalibro = models.ForeignKey('programas.Programa', on_delete=models.CASCADE)
+    programalibro = models.ForeignKey(Programa, on_delete=models.CASCADE)
     nivelLibro = models.CharField(
         max_length=16,
         choices=NIVEL_CHOICES,

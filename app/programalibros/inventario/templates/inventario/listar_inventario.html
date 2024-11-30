@@ -1,3 +1,8 @@
+{% extends "base.html" %}
+
+{% block titulo %} Listar salidas {% endblock %}
+
+{% block contenido %} 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,7 +35,7 @@
                     <td>{{ libro.libro.claveLibro }}</td>
                     <td>{{ libro.libro.gradoLibro }}</td>
                     <td>{{ libro.libro.tituloLibro }}</td>
-                    <td>{{ libro.libro.nivelEducativo }}</td>
+                    <td>{{ libro.libro.programalibro }}</td>
                     <td>{{ libro.cantidad }}</td>
                     <td>
                         <a href="#">Detalles</a>
@@ -44,3 +49,4 @@
     </form>
 </body>
 </html>
+{% endblock %}
