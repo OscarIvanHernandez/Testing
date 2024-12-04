@@ -15,7 +15,7 @@ def usuario_login(request):
         form = AuthenticationForm(data=request.POST)
         if form.is_valid():
             login(request, form.get_user())
-            return redirect("principal")
+            return redirect("inicio")
     else:
         form = AuthenticationForm()
     return render(request, 'login.html', {"form": form})
@@ -93,3 +93,8 @@ def lista_usuarios(request):
 @login_required
 def principal(request):
     return render(request, 'principal.html')
+
+@login_required
+@permission_required('usuarios.view_usuario', raise_exception=True)
+def usuarios_home(request):
+    return render(request, 'usuariosFuncion.html')

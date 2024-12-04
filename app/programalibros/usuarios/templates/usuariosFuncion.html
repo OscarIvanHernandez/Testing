@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block titulo %} Funcion de ususarios {% endblock %}
+
+{% block contenido %} 
+<div class="card">
+<div class="card-body">
+    <h4 class="card-title">Programas</h4>
+    <ul>
+        <li><a href="{% url 'lista_usuarios' %}">Lista de Usuarios</a></li>
+        <li><a href="{% url 'crear_usuarios' %}">Agregar Usuario</a></li>
+    </ul>
+</div>
+
+{% endblock %}

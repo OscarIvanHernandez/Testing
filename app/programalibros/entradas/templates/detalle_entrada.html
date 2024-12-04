@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block titulo %} Detalle Entradas {% endblock %}
+
+{% block contenido %} 
+<body>
+    <h1>Detalle de Entrada - Folio: {{ detalle_entrada.id }}</h1>
+    
+    <p><strong>Número de Factura:</strong> {{ detalle_entrada.numeroFactura }}</p>
+    <p><strong>Fecha:</strong> {{ detalle_entrada.fechaEntrada }}</p>
+    <p><strong>Observaciones:</strong> {{ detalle_entrada.observaciones }}</p>
+
+    <hr>
+
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Libros Agregados:</h4>
+            <div class="table-responsive">
+                <table class="table table-primary">
+                    <thead>
+                        <tr>
+                            <th>Clave del Libro</th>
+                            <th>Título del Libro</th>
+                            <th>Grado</th>
+                            <th>Cantidad</th>
+                            <th>Programa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for detalle in detalles %}
+                            <tr>
+                                <td>{{ detalle.libro.claveLibro }}</td>
+                                <td>{{ detalle.libro.tituloLibro }}</td>
+                                <td>{{ detalle.libro.get_gradoLibro_display }}</td>
+                                <td>{{ detalle.cantidad }}</td>
+                                <td>{{ detalle.libro.programalibro }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <a href="{% url 'lista_entradas' %}" class="btn btn-primary">Regresar</a>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block titulo %} Lista de programas {% endblock %}
+
+{% block contenido %} 
+<head>
+    <meta charset="UTF-8">
+    <title>Seleccionar Programa y Libros</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Seleccionar Programa y Libros para la Entrada</h1>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if form.cantidad.errors %}
+                <div class="error" style="color: red;">
+                    {{ form.cantidad.errors.0 }}
+                </div>
+            {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <label for="programa">Selecciona un Programa:</label>
+        <select name="programa" id="programa" required>
+            <option value="">---Seleccionar Programa---</option>
+            {% for programa in programas %}
+                <option value="{{ programa.id }}">{{ programa.nombre_programa }}</option>
+            {% endfor %}
+        </select>
+
+        <div id="libros_section" style="display:none;">
+            <label for="libro">Selecciona un Libro:</label>
+            <select name="libro" id="libro" required>
+                <option value="">---Seleccionar Libro---</option>
+            </select>
+            {% if form.libro.errors %}
+                <div class="error" style="color: red;">
+                    {{ form.libro.errors.0 }}
+                </div>
+            {% endif %}
+
+            <label for="id_cantidad">Cantidad:</label>
+            <input type="number" name="cantidad" id="id_cantidad" min="1" required>
+        
+            <button id="boton_agregar" type="submit">Agregar</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <div class="card">
+        <div class="card-body">
+            <h2>Detalle de Entrada</h2>
+            <div class="table-responsive">
+                <table class="table-responsive" id="carrito" >
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Clave</th>
+                            <th>Título</th>
+                            <th>Programa</th>
+                            <th>Cantidad</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for detalle in entrada.detalleentrada_set.all %}
+                            <tr class="">
+                                <td>{{ detalle.id }}</td>
+                                <td>{{ detalle.libro.claveLibro }}</td>
+                                <td>{{ detalle.libro.tituloLibro }}</td>
+                                <td>{{ detalle.libro.programalibro }}</td>
+                                <td>{{ detalle.cantidad }}</td>
+                                <td>
+                                    <form method="post" action="{% url 'eliminar_libro_del_carrito' detalle_id=detalle.id %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button id="boton_Borrar" type="submit">Borrar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6">No hay libros en el carrito.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <form method="post" action="{% url 'finalizar_entrada' entrada.id %}">
+        {% csrf_token %}
+        <button id="boton_finalizar" type="submit">Finalizar y Guardar Entrada</button>
+    </form>
+
+    <form method="post" action="{% url 'cancelar_entrada' entrada.id %}">
+        {% csrf_token %}
+        <button id="boton_cancelar" type="submit">Cancelar</button>
+    </form>
+
+    <script>
+        $("#programa").change(function() {
+            var programa_id = $(this).val();
+            if (programa_id) {
+                $.ajax({
+                    url: '{% url "seleccionar_programa" entrada_id=entrada.id %}',
+                    data: { 'programa_id': programa_id },
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#libro').empty().append('<option value="">---Seleccionar Libro---</option>');
+                        if (data.libros.length > 0) {
+                            data.libros.forEach(function(libro) {
+                                $('#libro').append('<option value="' + libro.id + '">' + libro.titulo + '</option>');
+                            });
+                            $('#libros_section').show();
+                        } else {
+                            $('#libros_section').hide();
+                            alert('No hay libros disponibles para este programa.');
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Error al cargar los libros. Por favor, intenta nuevamente.');
+                    }
+                });
+            } else {
+                $('#libros_section').hide();
+            }
+        });
+    </script>
+</body>
+{% endblock %}
