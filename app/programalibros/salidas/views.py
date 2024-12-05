@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .models import Salidas, DetallesSalida, Libros
+from .models import Salidas, DetallesSalida
+from inventario.models import Inventario
 from .forms import FormSalidas, FormDetallesSalida
 
 
@@ -50,11 +51,14 @@ def agregar_libros_salida(request, salida_id):
             libro = form.cleaned_data['idLibro']
             cantidad = form.cleaned_data['cantidad']
             detalle_existente = DetallesSalida.objects.filter(
-                idSalida=salida, idLibro=libro).first()
+                idSalida=salida, idLibro=libro
+            ).first()
 
             if detalle_existente:
-                messages.error(
-                    request, "Este libro ya ha sido añadido en esta salida.")
+                # Si el detalle ya existe, sumar la cantidad
+                detalle_existente.cantidad += cantidad
+                detalle_existente.save()
+                return redirect('agregar_libros', salida_id=salida.id)
             else:
                 nuevo_detalle = form.save(commit=False)
                 nuevo_detalle.idSalida = salida
@@ -75,3 +79,34 @@ def eliminar_detalle_salida(request, detalle_id, salida_id):
     detalle = get_object_or_404(DetallesSalida, id=detalle_id)
     detalle.delete()
     return redirect('agregar_libros', salida_id=salida_id)
+
+
+def finalizar_salida(request, salida_id):
+    salida = get_object_or_404(Salidas, id=salida_id)
+    detalles = DetallesSalida.objects.filter(idSalida=salida)
+
+    # Verificar que hay suficientes libros en el inventario
+    for detalle in detalles:
+        inventario = Inventario.objects.filter(
+            libro=detalle.idLibro, claveCt=salida.claveCtOrigen).first()
+        
+        if not inventario or inventario.cantidad < detalle.cantidad:
+            messages.error(
+                request,
+                f"No hay suficiente inventario para el libro '{detalle.idLibro.tituloLibro}' "
+                f"(Necesario: {detalle.cantidad}, Disponible: {inventario.cantidad if inventario else 0})."
+            )
+            return redirect('agregar_libros', salida_id=salida.id)
+
+    # Actualizar el inventario y finalizar la salida
+    for detalle in detalles:
+        inventario = Inventario.objects.get(
+            libro=detalle.idLibro, claveCt=salida.claveCtOrigen)
+        inventario.cantidad -= detalle.cantidad
+        inventario.save()
+
+    salida.estatusSalida = Salidas.EstatusSalida.FINALIZADO
+    salida.save()
+
+    messages.success(request, "La salida ha sido finalizada exitosamente.")
+    return redirect('lista_salidas')
