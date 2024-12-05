@@ -37,4 +37,4 @@ def editar(request, id):
 def eliminar(request, id):
     programa = Programa.objects.get(id=id)
     programa.delete()
-    return redirect('/programas/')
+    return redirect('/programas/lista/')
