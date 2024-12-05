@@ -89,11 +89,6 @@ def lista_usuarios(request):
     }
     return TemplateResponse(request, 'lista_usuarios.html', context)
 
-
-@login_required
-def principal(request):
-    return render(request, 'principal.html')
-
 @login_required
 @permission_required('usuarios.view_usuario', raise_exception=True)
 def usuarios_home(request):

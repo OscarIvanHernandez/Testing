@@ -30,7 +30,7 @@ def editar(request, id):
     if formulario.is_valid():
         formulario.save()
         messages.success(request, 'Programa guardado exitosamente')
-        return redirect('/programas/')
+        return redirect('/programas/lista/')
     return render(request, 'programas/editar.html', {'formulario': formulario})
 
 

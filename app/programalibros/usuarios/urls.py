@@ -5,10 +5,6 @@ from . import views
 
 
 urlpatterns = [
-    # Recordatorio para borrar esta línea
-    path('principal/',
-         views.principal, name='principal'),
-    #
     path('nuevo/',
          views.crear_usuario, name='crear_usuarios'),
     path('editar/<int:id_usuario>',

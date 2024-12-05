@@ -7,8 +7,11 @@ from entradas.forms import DetalleEntradaForm, EntradaForm
 from .models import Entrada, detalleEntrada
 from libros.models import Libros
 from programas.models import Programa
+#
+from django.contrib.auth.decorators import permission_required
 
 
+@permission_required('entradas.view_entrada', raise_exception=True)
 def listaEntrada(request):
     entradas = Entrada.objects.filter(estatus='ACTIVO')
 
@@ -18,7 +21,7 @@ def listaEntrada(request):
 
     return render(request, 'lista_entradas.html', context)
 
-
+@permission_required('entradas.view_detalleentrada', raise_exception=True)
 def detalle_entrada(request, detalle_id):
     detalle_entrada = get_object_or_404(Entrada, id=detalle_id)
 
@@ -31,7 +34,7 @@ def detalle_entrada(request, detalle_id):
 
     return render(request, 'detalle_entrada.html', context)
 
-
+@permission_required('entradas.add_entrada', raise_exception=True)
 def nueva_entrada(request):
     if request.method == 'POST':
         form = EntradaForm(request.POST)
@@ -107,7 +110,7 @@ def eliminar_libro_del_carrito(request, detalle_id):
     detalle.delete()
     return redirect('seleccionar_programa', entrada_id=detalle.entrada.id)
 
-
+@permission_required('entradas.add_detalleentrada', raise_exception=True)
 def finalizar_entrada(request, entrada_id):
     entrada = Entrada.objects.get(id=entrada_id)
 
@@ -119,6 +122,7 @@ def finalizar_entrada(request, entrada_id):
         return redirect('seleccionar_programa', entrada_id=entrada.id)
 
 
+@permission_required('entradas.delete_entrada', raise_exception=True)
 def borrar_entrada(request, detalle_id):
     entrada = get_object_or_404(Entrada, id=detalle_id)
 

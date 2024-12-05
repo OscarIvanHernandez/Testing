@@ -4,51 +4,72 @@
 
 {% block contenido %} 
 
+<h2>Sesion de {{ user }} </h2>
 <div class="row align-items-md-stretch">
     <div class="container d-flex justify-content-center align-items-center col-md-6" style="min-height: 50vh; margin-top: 50px;">
+        
+        {% if perms.programas.view_programa %}
         <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
-            <!-- Enlace con botón cuadrado y pequeño -->
             <a href="{% url 'programas' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
                 Programas
             </a>
-        </div>    
+        </div>
+        {% endif %}
+
+        
+        {% if perms.libros.view_libros %}
         <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
             <!-- Enlace con botón cuadrado y pequeño -->
             <a href="{% url 'listar_libros' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
                 Libros
             </a>
         </div>
+        {% endif %}
+
+        
+        {% if perms.entradas.view_entrada %}
         <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
-            <!-- Enlace con botón cuadrado y pequeño -->
             <a href="{% url 'lista_entradas' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
                 Entradas
             </a>
         </div>
+        {% endif %}
+
+        
+        {% if perms.salidas.view_salidas %}
         <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
-            <!-- Enlace con botón cuadrado y pequeño -->
             <a href="{% url 'lista_salidas' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
                 Salidas
             </a>
         </div>
+        {% endif %}
+
+        {% if perms.inventario.view_inventario %}
         <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
             <!-- Enlace con botón cuadrado y pequeño -->
             <a href="{% url 'listar_inventario' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
                 Inventarios
             </a>
-        </div>      
+        </div>
+        {% endif %}
+        
+        {% if perms.usuario.view_usuario %}
         <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
             <!-- Enlace con botón cuadrado y pequeño -->
-            <a href="{% url 'funcionusuario' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
+            <a href="{% url 'lista_usuarios' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
                 Usuarios
             </a>
         </div> 
+        {% endif %}
 
+        {% if request.user.is_superuser %}
         <div class="container d-flex justify-content-center align-items-center h-200 p-5 text-black bg-primary border rounded-3">
             <!-- Enlace con botón cuadrado y pequeño -->
             <a href="{% url 'reporteSalidas' %}" class="btn btn-light px-3 py-1 border-0 rounded-0">
                 Reporte
             </a>
-        </div> 
+        </div>
+        {% endif %}
 
     </div>
 </div>
