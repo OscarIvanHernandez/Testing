@@ -1,5 +1,6 @@
 from django.db import models
 
+from usuarios.models import Usuario
 from libros.models import Libros
 
 
@@ -23,7 +24,7 @@ class Salidas(models.Model):
         default=EstatusSalida.EN_PROCESO
     )
     clicloEscolarSalida = models.CharField(max_length=10)
-    idUsuario = models.IntegerField()
+    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
 
     createdSalida = models.DateField(blank=True, null=True)
     updatedSalida = models.DateField(blank=True, null=True)
@@ -40,5 +41,3 @@ class DetallesSalida(models.Model):
     createdDetalleSalida = models.DateField(blank=True, null=True)
     updatedDetalleSalida = models.DateField(blank=True, null=True)
 
-    class Meta:
-        unique_together = ('idSalida', 'idLibro')  # Restringe duplicados
