@@ -1,0 +1,111 @@
+<style>
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .pagination a {
+        padding: 8px 16px;
+        text-decoration: none;
+        border: 1px solid #ccc;
+        background-color: #f9f9f9;
+        color: #333;
+        border-radius: 4px;
+        margin: 0 5px;
+    }
+
+    .pagination a:hover {
+        background-color: #ddd;
+    }
+
+    .pagination .current {
+        padding: 8px 16px;
+        background-color: #991827;
+        color: white;
+        border-radius: 4px;
+        margin: 0 5px;
+    }
+
+    #existencias_contenedor {
+        display: none;  /* Oculta el contenedor inicialmente */
+        border: 2px solid red;
+        padding: 10px;
+        margin-top: 10px;
+        background-color: #f8d7da;
+      }
+</style>
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h1>Lista de Salidas</h1>
+<div class="mb-3">
+    <form method="get" action="{% url 'reporteSalidas' %}">
+        <button type="submit" name="export_excel" class="btn btn-success">
+            Exportar a Excel
+        </button>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table table-primary">
+        <thead>
+            <tr>
+                <th>Folio</th>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Titulo del libro</th>
+                <th>Clave</th>
+                <th>Grado</th>
+                <th>Cantidad</th>
+                <th>Última Actualización</th>
+                <th>Ciclo Escolar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for salida in salidas %}
+                {% for detalle in salida.detallessalida_set.all %}
+                <tr>
+                    <td>{{ salida.folioSalida }}</td>
+                    <td>{{ salida.claveCtOrigen }}</td>
+                    <td>{{ salida.claveCtDestino }}</td>
+                    <td>{{ detalle.idLibro.tituloLibro }}</td>
+                    <td>{{ detalle.idLibro.claveLibro }}</td>
+                    <td>{{ detalle.idLibro.gradoLibro }}</td>
+                    <td>{{ detalle.cantidad }}</td>
+                    <td>{{ salida.updatedSalida }}</td>
+                    <td>{{ salida.clicloEscolarSalida }}</td>
+                </tr>
+                {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?kword={{ request.GET.kword|urlencode }}&page={{ page_obj.previous_page_number }}&order={{ request.GET.order }}">« Anterior</a>
+    {% endif %}
+  
+    {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+            <span class="current">{{ num }}</span>
+        {% else %}
+            {% if page_obj.number > 5 and num == page_obj.number|add:"-5" %}
+                <a href="?kword={{ request.GET.kword|urlencode }}&page={{ num }}&order={{ request.GET.order }}">...</a>
+            {% endif %}
+            {% if num > page_obj.number|add:"-5" and num < page_obj.number|add:"5" %}
+                <a href="?kword={{ request.GET.kword|urlencode }}&page={{ num }}&order={{ request.GET.order }}">{{ num }}</a>
+            {% endif %}
+            {% if num == page_obj.number|add:"5" and num < page_obj.paginator.num_pages %}
+                <a href="?kword={{ request.GET.kword|urlencode }}&page={{ num }}&order={{ request.GET.order }}">...</a>
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+  
+    {% if page_obj.has_next %}
+      <a href="?kword={{ request.GET.kword|urlencode }}&page={{ page_obj.next_page_number }}&order={{ request.GET.order }}">Siguiente »</a>
+    {% endif %}
+  </div>
+
+{% endblock %}

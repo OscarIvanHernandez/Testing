@@ -21,7 +21,7 @@
     <h3>Libros agregados</h3>
     <ul>
         {% for detalle in detalles %}
-            <li>{{ detalle.idLibro.nombre }} - Cantidad: {{ detalle.cantidad }}
+            <li>{{ detalle.idLibro.tituloLibro }} - Cantidad: {{ detalle.cantidad }}
                 <a class="btn btn-outline-danger btn-sm" href="{% url 'eliminar_detalle_salida' detalle.id salida.id%}">Eliminar</a>
             </li>
         {% empty %}

@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     'inventario',
     'libros',
     'entradas',
+    'reporteSalidas'
 ]
 
 MIDDLEWARE = [
@@ -76,6 +77,9 @@ DATABASES = {
         'PASSWORD': os.environ.get('DB_ROOT_PASSWORD'),
         'HOST': os.environ.get('DB_HOST'),
         'PORT': '3306',
+        'OPTIONS': {
+             "init_command": "SET foreign_key_checks = 0;",
+        },
     }
 }
 

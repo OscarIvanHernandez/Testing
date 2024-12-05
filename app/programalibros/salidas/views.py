@@ -87,21 +87,26 @@ def finalizar_salida(request, salida_id):
 
     # Verificar que hay suficientes libros en el inventario
     for detalle in detalles:
-        inventario = Inventario.objects.filter(
-            libro=detalle.idLibro, claveCt=salida.claveCtOrigen).first()
+        cantidadLibros = []
+        inventarios = Inventario.objects.filter(libro=detalle.idLibro.pk)
         
-        if not inventario or inventario.cantidad < detalle.cantidad:
-            messages.error(
-                request,
-                f"No hay suficiente inventario para el libro '{detalle.idLibro.tituloLibro}' "
-                f"(Necesario: {detalle.cantidad}, Disponible: {inventario.cantidad if inventario else 0})."
-            )
-            return redirect('agregar_libros', salida_id=salida.id)
+        for inventario in inventarios:
+            index = 0
+            cantidadLibros.append(inventario.cantidad) 
+        
+            if cantidadLibros[index] < detalle.cantidad:
+                messages.error(
+                    request,
+                    f"No hay suficiente inventario para el libro '{detalle.idLibro.tituloLibro}' "
+                    f"(Necesario: {detalle.cantidad}, Disponible: {cantidadLibros[index]})."
+                )
+                return redirect('agregar_libros', salida_id=salida.id)
+            index += 1
+            
 
     # Actualizar el inventario y finalizar la salida
     for detalle in detalles:
-        inventario = Inventario.objects.get(
-            libro=detalle.idLibro, claveCt=salida.claveCtOrigen)
+        inventario = Inventario.objects.get(libro=detalle.idLibro)
         inventario.cantidad -= detalle.cantidad
         inventario.save()
 

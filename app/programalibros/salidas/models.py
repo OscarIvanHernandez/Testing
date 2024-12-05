@@ -24,7 +24,7 @@ class Salidas(models.Model):
         default=EstatusSalida.EN_PROCESO
     )
     clicloEscolarSalida = models.CharField(max_length=10)
-    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
+    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, null=True)
 
     createdSalida = models.DateField(blank=True, null=True)
     updatedSalida = models.DateField(blank=True, null=True)
