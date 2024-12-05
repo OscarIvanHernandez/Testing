@@ -22,6 +22,12 @@ class FormSalidas(forms.ModelForm):
             'createdSalida': 'Fecha de creación',
             'updatedSalida': 'Fecha de modificación',
         }
+        widgets = {
+            'fechaSalida': forms.DateInput(attrs={'type': 'date'}),
+            'createdSalida': forms.DateInput(attrs={'type': 'date'}),
+            'updatedSalida': forms.DateInput(attrs={'type': 'date'}),
+
+        }
 
 
 class FormDetallesSalida(forms.ModelForm):
