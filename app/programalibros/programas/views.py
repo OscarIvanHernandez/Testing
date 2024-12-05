@@ -20,7 +20,7 @@ def crear(request):
     if formulario.is_valid():
         formulario.save()
         messages.success(request, 'Programa guardado exitosamente')
-        return redirect('/programas/programas/')
+        return redirect('/programas/lista/')
     return render(request, 'programas/crear.html', {'formulario': formulario})
 
 
